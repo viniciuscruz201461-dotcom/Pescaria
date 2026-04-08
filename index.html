@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Pescaria 5ª Edição 🎣</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #2c5364);
+  color: white;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+.logo {
+  max-width: 90%;
+  height: auto;
+  margin-top: 20px;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: 28px;
+}
+
+.data-evento {
+  font-size: 22px;
+  margin-top: 10px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+#contador {
+  font-size: 42px;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  background: rgba(0,0,0,0.3);
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 12px;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img src="logo.png" class="logo">
+
+  <h1>Faltam para a Agro Pescaria 🎣</h1>
+  <div class="data-evento">📅 14/05/2026</div>
+
+  <div id="contador"></div>
+
+  <div class="footer">
+    5ª Edição 🔥
+  </div>
+</div>
+
+<script>
+const dataPescaria = new Date("2026-05-14 06:00:00").getTime();
+const contador = document.getElementById("contador");
+
+setInterval(() => {
+  const agora = new Date().getTime();
+  const diferenca = dataPescaria - agora;
+
+  const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+  contador.innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+
+  if (diferenca < 0) {
+    contador.innerHTML = "🎉 É HOJE! Bora pescar!";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
